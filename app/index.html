@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <!-- Only PlanX's own files may run (blob: for Safari, which asks here too when a worker starts from one). boot.js tightens
+       this further: iOS 15 can't start PlanX without 'unsafe-eval'.
+       The localhost entries are for test servers; tool/finish_web.py removes them from a release. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; child-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://ayztyfmjrertzbnfwmex.supabase.co; font-src 'self' data:; media-src 'self' data: blob:; connect-src 'self' data: blob: https://fonts.gstatic.com https://ayztyfmjrertzbnfwmex.supabase.co wss://ayztyfmjrertzbnfwmex.supabase.co; manifest-src 'self'; base-uri 'self'; form-action 'self'">
+  <base href="/app/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlanX</title>
+  <meta name="description" content="Split trip and group expenses with friends. Free, in your browser and as an Android app.">
+
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f6fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#090b16" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PlanX">
+  <meta property="og:title" content="PlanX: split group expenses">
+  <meta property="og:description" content="Split trip and group expenses with friends. Free, in your browser and as an Android app.">
+  <meta property="og:url" content="https://masudali23.github.io/app/">
+  <meta property="og:image" content="https://masudali23.github.io/planx/og.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The PlanX logo, an X made of a white stroke and a split yellow stroke">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- On the Home Screen. No viewport-fit=cover: it leaves a dead strip at the bottom of the iPhone. -->
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="PlanX">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
+  <link rel="preload" as="script" href="flutter_bootstrap.js?v=4c2290cea003">
+  <link rel="preload" as="script" href="main.dart.js?v=4c2290cea003">
+
+  <style>
+    /* Colours are the app's tokens (lib/core/theme/tokens.dart). The page has the app's background, because it shows around
+       the app on an iPhone: behind the status bar and under the home bar. */
+    :root { --bg: #f5f6fb; --text: #0e1330; --muted: #5c6484; --accent: #5b57f2; --track: #e3e4f3; color-scheme: light }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) { --bg: #090b16; --text: #f2f3fa; --muted: #a3a9c7; --accent: #7c79ff; --track: #20243f; color-scheme: dark }
+    }
+    :root[data-theme="dark"] { --bg: #090b16; --text: #f2f3fa; --muted: #a3a9c7; --accent: #7c79ff; --track: #20243f; color-scheme: dark }
+
+    html, body { height: 100%; margin: 0; background: var(--bg) }
+    #splash {
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 2147483647; box-sizing: border-box; padding: 24px; overflow: auto;
+      display: flex; flex-direction: column; align-items: center; /* in the middle through the two auto margins: a small screen can scroll */
+      background: var(--bg); color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align: center;
+      -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+      transition: opacity .22s ease-out;
+    }
+    #splash.gone { opacity: 0; pointer-events: none }
+    #splash svg { width: 88px; height: 88px; margin-top: auto; border-radius: 27px; box-shadow: 0 10px 30px rgba(91, 87, 242, .4); flex: none }
+    #splash .name { margin: 18px 0 0; font-size: 30px; line-height: 1.2; font-weight: 800; letter-spacing: -.03em }
+    #splash .bar { width: 132px; height: 4px; margin-top: 26px; border-radius: 2px; background: var(--track); overflow: hidden }
+    #splash .bar i { display: block; width: 40%; height: 100%; border-radius: 2px; background: var(--accent); animation: slide 1.15s ease-in-out infinite alternate }
+    @keyframes slide { from { transform: translateX(-20%) } to { transform: translateX(170%) } }
+
+    #say { max-width: 340px; min-height: 96px; margin: 22px 0 auto; padding-bottom: 12px }
+    #say h1 { margin: 0; font-size: 21px; line-height: 1.3; font-weight: 800; letter-spacing: -.01em; text-wrap: balance }
+    #say p { margin: 8px 0 0; color: var(--muted); text-wrap: pretty }
+    #say button {
+      min-height: 52px; margin-top: 22px; padding: 10px 28px; border: 0; border-radius: 16px;
+      background: var(--accent); color: #fff; font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; touch-action: manipulation;
+    }
+    #say button:active { transform: translateY(1px) }
+    #say button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px }
+    #splash.stop .bar, #say :empty { display: none }
+    /* boot.js takes this away at once. It is seen only when boot.js itself doesn't arrive, and then nothing else can say it. */
+    #late { visibility: hidden; animation: late 0s 15s forwards }
+    @keyframes late { to { visibility: visible } }
+
+    /* The yellow stroke is whole, then the white one splits it. */
+    .whole { stroke-dasharray: 57 60 }
+    @media (prefers-reduced-motion: no-preference) {
+      .whole { animation: cut .45s cubic-bezier(.6, 0, .2, 1) .1s backwards }
+      .up { animation: up .4s cubic-bezier(.2, .9, .3, 1.2) .36s backwards }
+      .down { animation: down .4s cubic-bezier(.2, .9, .3, 1.2) .36s backwards }
+      @keyframes cut { from { stroke-dashoffset: 58; opacity: 0 } 1% { opacity: 1 } }
+      @keyframes up { from { transform: translate(-6px, 6px) } }
+      @keyframes down { from { transform: translate(6px, -6px) } }
+    }
+    @media (prefers-reduced-motion: reduce) { #splash .bar i { width: 100%; opacity: .5; animation: none } }
+  </style>
+</head>
+<body>
+  <div id="splash">
+    <svg viewBox="0 0 100 100" fill="none" stroke-width="13" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="tile" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7c79ff"/><stop offset=".5" stop-color="#5b57f2"/><stop offset="1" stop-color="#9b5cf6"/></linearGradient></defs>
+      <rect width="100" height="100" fill="url(#tile)"/>
+      <path class="up" d="M70 30 56 44" stroke="#ffd166"/>
+      <path class="down" d="M44 56 30 70" stroke="#ffd166"/>
+      <path class="whole" d="M30 30 70 70" stroke="#fff"/>
+    </svg>
+    <p class="name">PlanX</p>
+    <div class="bar" aria-hidden="true"><i></i></div>
+    <div id="say" role="status"><h1></h1><p id="late">PlanX is taking long to load. Check your internet, then load this page again.</p><noscript><p>PlanX needs JavaScript. Turn it on in your browser’s settings, then open this page again.</p></noscript></div>
+  </div>
+  <script src="boot.js?v=4c2290cea003"></script>
+</body>
+</html>
