@@ -3,18 +3,37 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PlanX</title>
-<meta http-equiv="refresh" content="0; url=planx/">
-<link rel="canonical" href="https://masudali23.github.io/planx/">
-<link rel="icon" href="data:,">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>PlanX has a new address</title>
+<link rel="canonical" href="https://planx-app.github.io/">
+<!-- PlanX moved. This page only leads to the new address. -->
+<script>
+(function () {
+  'use strict';
+  var gone = false;
+  function go() {
+    if (gone) return;
+    gone = true;
+    location.replace('https://planx-app.github.io/');
+  }
+  document.addEventListener('DOMContentLoaded', function () {
+    // Not before the page is on screen: from then on Safari draws nothing until the new one answers.
+    requestAnimationFrame(function () { setTimeout(go, 0); });
+    setTimeout(go, 250); // a tab in the background draws nothing
+  });
+})();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://planx-app.github.io/"></noscript>
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
 <style>
-  body { margin: 0; padding: 40px 24px; font: 17px/1.5 system-ui, sans-serif; background: #f5f6fb; color: #0e1330 }
+  body { margin: 0; padding: 40px 24px; font: 17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f5f6fb; color: #0e1330 }
   a { color: #5b57f2 }
   @media (prefers-color-scheme: dark) { body { background: #090b16; color: #f2f3fa } a { color: #a5a3ff } }
 </style>
 </head>
 <body>
-<p><a href="planx/">Go to PlanX</a></p>
+<p>PlanX has a new address: <a href="https://planx-app.github.io/">planx-app.github.io</a></p>
 </body>
 </html>

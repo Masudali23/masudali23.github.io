@@ -32,7 +32,8 @@
       ? 'Switch off Lockdown Mode for this page, then open it again. Without it PlanX is slow and shows no pictures.'
       : 'Turn it on in your browser’s settings, under System, and restart the browser. Without it PlanX is slow and shows no pictures.', 'Open anyway'],
     parked: ['PlanX is open in another tab', 'It runs in one tab at a time, so that nothing you add gets lost.', 'Use it here'],
-    typing: ['Something in your other tab isn’t saved', 'PlanX runs in one tab at a time. Go back to the other one and save what you typed there, or it may be lost.', 'Go on here']
+    typing: ['Something in your other tab isn’t saved', 'PlanX runs in one tab at a time. Go back to the other one and save what you typed there, or it may be lost.', 'Go on here'],
+    framed: ['PlanX is inside another website', 'It only runs in a window of its own.', 'Open PlanX']
   };
   var said = '';
 
@@ -53,10 +54,20 @@
     box.appendChild(button);
   }
 
+  // PlanX lived at this address until 25 December 2026. Whoever is signed in there goes on, and Home tells them (web_hints.dart).
+  // Everybody else goes to the new one. Before anything is loaded, and also when this browser is too old: it says so there.
+  if (location.hostname === 'masudali23.github.io') {
+    var here = null;
+    try { here = localStorage.getItem('planx.signedIn'); } catch (e) { /* website data is blocked */ }
+    if (here !== '1') return location.replace('https://planx-app.github.io/' + location.hash);
+  }
+
   var late = document.getElementById('late'); // what the page says when this script doesn't arrive, or stops up to here
   late.textContent = '';
   late.removeAttribute('id');
   if (old) return say('old');
+  // A page around PlanX could be invisible, with a button of its own over "Join group". GitHub Pages can't forbid frames.
+  if (window.top !== window.self) return say('framed', function () { window.open(location.href, '_top'); });
 
   // Two things that the oldest of them lack: every async function of the program ends with .at (without it, it runs on for ever
   // and the page freezes), and the QR reader needs the other one. Chrome 92 and 93, Firefox 90 and 92, iOS 15.4.
@@ -67,7 +78,7 @@
     Object.defineProperty(Object, 'hasOwn', { value: function (o, key) { return Object.prototype.hasOwnProperty.call(o, key); }, writable: true, configurable: true });
   }
 
-  var VERSION = '4ad08339e36d'; // tool/finish_web.py fills this in; until then there is no service worker
+  var VERSION = '07c098748f36'; // tool/finish_web.py fills this in; until then there is no service worker
   var released = VERSION.indexOf('__') !== 0;
   var root = document.documentElement;
   var never = function () { return new Promise(function () {}); };
