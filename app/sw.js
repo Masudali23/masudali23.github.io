@@ -7,7 +7,7 @@
  * Kept: PlanX's own files, and the fallback fonts (emoji, Hindi…) from fonts.gstatic.com. Never anything of Supabase. */
 'use strict';
 
-const VERSION = '4c2290cea003';
+const VERSION = '4ad08339e36d';
 /** path → [SHA-256, 1 = only kept once it was used] */
 const FILES = {
   "assets/AssetManifest.bin": ["d27a7269588b6bfdda4072283586d2eadd6688fee615038a4a8ce8e9a731cf14"],
@@ -136,13 +136,13 @@ const FILES = {
   "assets/packages/phosphor_flutter/lib/fonts/Phosphor-Fill.ttf": ["4002ed6ae66a9153160e97eea17eb9b716efc2ef6bf24ac15bba58be6d0c4209"],
   "assets/packages/phosphor_flutter/lib/fonts/Phosphor.ttf": ["862cd55c806a2915fdd3864b57ea2db86742ef007097269b75c6eff2bdb04071"],
   "assets/shaders/ink_sparkle.frag": ["e01b61b394cf66a641bea87e3b4fe3787d372f636c8bc8a2a67438cdc29da6f6"],
-  "boot.js": ["4b0cd203d0a63acfadef75217fd6bd8dc7beb24b12b23b57c5c02d4e5df5f22b"],
+  "boot.js": ["6f818e3df000ee95251c74fc0f37d028388d6bfb3c4005ee49ac9da8dfff3c0c"],
   "canvaskit/canvaskit.js": ["e77cddc61bf65c75dd24d502eaf2f8b300987428b2a348bb33996e0d378673d9"],
   "canvaskit/canvaskit.wasm": ["d2a530cf04824a3f87ea062fae308637fe273ff566e012f7ff68079c3658da41"],
   "canvaskit/chromium/canvaskit.js": ["3fec99215ffea8c0e9ac6110ce627b94ebf7fa3c1e086aa597dcc7e4f613afa7"],
   "canvaskit/chromium/canvaskit.wasm": ["b2dc8cdad4d35fa4f2c3f93d92c36508f760bd5a64e7e3f23dd62fec0fdb9653"],
   "favicon.png": ["045890277c5f7460691b18df858a1ffa48d03c4b62206db7d953931e7df2c3fe"],
-  "flutter_bootstrap.js": ["668e42246b67a669f560948c97a29a0a5349078195a94e6607e62849c7831bec"],
+  "flutter_bootstrap.js": ["14dd7eabf4e0efc48df2f2ec7d5666ae2baedf12609c3ac8e784f3758452273b"],
   "fonts/LICENSE-OFL.txt": ["a00337650af576acfc1a09885e866036f5f04ff749914a3bee558cb3c3ee82fc", 1],
   "fonts/README.txt": ["850f51d18822c6b6b2acda47c313b1076725cece5ade0a60fb6a7f2f27853866", 1],
   "fonts/notocoloremoji/v32/Yq6P-KqIXTD0t4D9z1ESnKM3-HpFabsE4tq3luCC7p-aXxcn.0.woff2": ["928e12b560823ba9fe0de01abbdbf35c40fb4c4f27700d4b27b884240df84e1a"],
@@ -171,8 +171,8 @@ const FILES = {
   "icons/Icon-maskable-192.png": ["2e7d61b0cdf09548479da7b09008fd51c3dc40f073f446f80dee1382a470f38f"],
   "icons/Icon-maskable-512.png": ["38da4a2313c9f10eb85b3a487e80876dfd59d0f3cda8b4a9615a54a418081e78"],
   "icons/apple-touch-icon.png": ["33fc456f93827c67ea93a5db17b4b61da1c90cd45e8ba46e9f1fde4001c8f2ab"],
-  "index.html": ["f50f576433c8c04963c7351fef0dfe34868ddb39e6bfcedd44fe1d83b3ce0fe4"],
-  "main.dart.js": ["5651c7a785b0581b2be2862f57e3e0334c80a50596fdab844ff7473c2f486a09"],
+  "index.html": ["cfe98872e0b04fce807c2cea5384e64ea669e902d3bc8f4a410be3831a94cc15"],
+  "main.dart.js": ["02e25629c379f5bb5f271bc040d23ed68876288a7414c69a569a24b06ddec771"],
   "manifest.json": ["071a80486c56ed86bbb223a148be607b1d682ac3c3a6c1d61f4d6277d57a6e7f"],
   "vendor/tesseract/LICENSE-Apache-2.0.txt": ["b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1", 1],
   "vendor/tesseract/LICENSES-libraries.txt": ["9f3dc354fc1d4c369c4e32c96ef7e86e669275fd29a4582238e5da998d0367a2", 1],

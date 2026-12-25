@@ -67,7 +67,7 @@
     Object.defineProperty(Object, 'hasOwn', { value: function (o, key) { return Object.prototype.hasOwnProperty.call(o, key); }, writable: true, configurable: true });
   }
 
-  var VERSION = '4c2290cea003'; // tool/finish_web.py fills this in; until then there is no service worker
+  var VERSION = '4ad08339e36d'; // tool/finish_web.py fills this in; until then there is no service worker
   var released = VERSION.indexOf('__') !== 0;
   var root = document.documentElement;
   var never = function () { return new Promise(function () {}); };
